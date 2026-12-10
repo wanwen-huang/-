@@ -1,0 +1,6 @@
+{
+  "name": "重返龜山島：消逝聚落與 AR 未來建築實驗室",
+  "description": "跨時空地景記憶 × 六大建築維度 × 實景 AR 提案沙盤 PBL 探究平台",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

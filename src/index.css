@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --gs-ocean: #0F2942;
+    --gs-seafoam: #2A9D8F;
+    --gs-basalt: #4A5568;
+    --gs-sunrise: #F4A261;
+    --gs-blueprint-bg: #F3F8FB;
+    --gs-ink: #0F2942;
+    --gs-ink-muted: #4A5568;
+  }
+
+  html {
+    font-family: "Plus Jakarta Sans", "Noto Sans TC", sans-serif;
+    color: var(--gs-ink);
+    background-color: #0F2942;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #0F2942;
+    background-image:
+      linear-gradient(to right, rgba(243, 248, 251, 0.065) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(243, 248, 251, 0.065) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--gs-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, .font-display {
+    font-family: "Fraunces", "Noto Sans TC", serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-nums {
+    font-family: "JetBrains Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom Range Sliders */
+input[type="range"].gs-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(15, 41, 66, 0.16);
+  outline: none;
+}
+
+input[type="range"].gs-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #2A9D8F;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(15, 41, 66, 0.28);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].gs-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].gs-slider:disabled::-webkit-slider-thumb {
+  background: #4A5568;
+  cursor: not-allowed;
+}
+
+/* Custom Vertical Scroll Track for Step 3 & Step 4 Split Panes */
+.gs-scroll-track {
+  scrollbar-width: thin;
+  scrollbar-color: #2A9D8F rgba(255, 255, 255, 0.14);
+}
+
+.gs-scroll-track::-webkit-scrollbar {
+  width: 9px;
+}
+
+.gs-scroll-track::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.gs-scroll-track::-webkit-scrollbar-thumb {
+  background: #2A9D8F;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.gs-scroll-track::-webkit-scrollbar-thumb:hover {
+  background: #F4A261;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+@keyframes floatCloud {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(28px); }
+}
+
+@keyframes sailBoat {
+  0% { transform: translateX(-20px) translateY(0px); }
+  50% { transform: translateX(35px) translateY(-3px); }
+  100% { transform: translateX(-20px) translateY(0px); }
+}
+
+@keyframes dolphinJump {
+  0%, 100% { transform: translateY(10px) rotate(12deg); opacity: 0.7; }
+  45% { transform: translateY(-16px) rotate(-14deg); opacity: 1; }
+  80% { transform: translateY(8px) rotate(18deg); opacity: 0.75; }
+}
+
+.anim-cloud-slow {
+  animation: floatCloud 18s ease-in-out infinite;
+}
+
+.anim-cloud-fast {
+  animation: floatCloud 13s ease-in-out infinite reverse;
+}
+
+.anim-sail {
+  animation: sailBoat 16s ease-in-out infinite;
+}
+
+.anim-dolphin {
+  animation: dolphinJump 4.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-cloud-slow,
+  .anim-cloud-fast,
+  .anim-sail,
+  .anim-dolphin {
+    animation: none !important;
+  }
+}
